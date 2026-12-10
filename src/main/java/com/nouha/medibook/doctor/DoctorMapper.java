@@ -7,7 +7,8 @@ public class DoctorMapper {
     public DoctorResponse toDoctorResponse(DoctorProfile doctorProfile) {
         return new DoctorResponse(
                 doctorProfile.getId(),
-                doctorProfile.getUser().getName(),
+                doctorProfile.getUser().getFirstname(),
+                doctorProfile.getUser().getLastname(),
                 doctorProfile.getSpecialty().getName(),
                 doctorProfile.getBiography(),
                 doctorProfile.getYearsOfExperience(),

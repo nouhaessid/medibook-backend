@@ -21,7 +21,4 @@ public class Specialty {
     @Column(nullable = false, unique = true)
     private String name;
 
-    @OneToMany(mappedBy = "specialty")
-    @Builder.Default
-    private List<DoctorProfile> doctors = new ArrayList<>();
 }

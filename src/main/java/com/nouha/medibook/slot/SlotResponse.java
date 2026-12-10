@@ -1,4 +1,4 @@
-package com.nouha.medibook.availability;
+package com.nouha.medibook.slot;
 
 import java.time.LocalDateTime;
 

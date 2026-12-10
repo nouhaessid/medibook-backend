@@ -5,7 +5,8 @@ CREATE TABLE specialty (
 
 CREATE TABLE users (
                        id            INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-                       name          VARCHAR(255),
+                       firstname     VARCHAR(255) NOT NULL,
+                       lastname      VARCHAR(255) NOT NULL,
                        email         VARCHAR(255) NOT NULL UNIQUE,
                        password_hash VARCHAR(255) NOT NULL,
                        phone_number  VARCHAR(255),

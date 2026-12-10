@@ -1,10 +1,15 @@
 package com.nouha.medibook.doctor;
 
+import com.nouha.medibook.user.User;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 
@@ -31,4 +36,29 @@ public class DoctorController {
     ) {
         return ResponseEntity.ok(doctorService.getDoctor(id));
     }
+
+    @GetMapping("/me")
+    @PreAuthorize("hasRole('DOCTOR')")
+    public ResponseEntity<DoctorResponse> getMyProfile(@AuthenticationPrincipal User user) {
+        return ResponseEntity.ok(doctorService.getMyProfile(user));
+    }
+
+    @PutMapping("/me")
+    @PreAuthorize("hasRole('DOCTOR')")
+    public ResponseEntity<Void> updateMyProfile(@AuthenticationPrincipal User user,
+                                                @Valid @RequestBody UpdateDoctorProfileRequest request) {
+        doctorService.updateMyProfile(user, request);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<DoctorResponse> createDoctor(@Valid @RequestBody CreateDoctorRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(doctorService.createDoctor(request));
+    }
 }
+/*
+
+
+
+ */

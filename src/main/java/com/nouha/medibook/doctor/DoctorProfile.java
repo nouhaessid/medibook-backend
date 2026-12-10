@@ -1,13 +1,9 @@
 package com.nouha.medibook.doctor;
 
-import com.nouha.medibook.availability.AvailabilitySlot;
 import com.nouha.medibook.specialty.Specialty;
 import com.nouha.medibook.user.User;
 import jakarta.persistence.*;
 import lombok.*;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -38,7 +34,4 @@ public class DoctorProfile {
 
     private String clinicAddress;
 
-    @OneToMany(mappedBy = "doctor")
-    @Builder.Default
-    private List<AvailabilitySlot> slots = new ArrayList<>();
 }

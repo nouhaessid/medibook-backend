@@ -2,7 +2,8 @@ package com.nouha.medibook.doctor;
 
 public record DoctorResponse(
         Integer id,
-        String name,
+        String firstname,
+        String lastname,
         String specialty,
         String biography,
         Integer yearsOfExperience,

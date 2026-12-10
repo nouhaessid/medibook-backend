@@ -1,13 +1,10 @@
-package com.nouha.medibook.availability;
+package com.nouha.medibook.slot;
 
-import com.nouha.medibook.appointment.Appointment;
 import com.nouha.medibook.doctor.DoctorProfile;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -15,7 +12,7 @@ import java.util.List;
 @Getter
 @Setter
 @Entity
-public class AvailabilitySlot {
+public class Slot {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -31,7 +28,4 @@ public class AvailabilitySlot {
     @Column(nullable = false)
     private LocalDateTime endAt;
 
-    @OneToMany(mappedBy = "slot")
-    @Builder.Default
-    private List<Appointment> appointments = new ArrayList<>();
 }

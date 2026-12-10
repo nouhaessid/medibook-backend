@@ -1,3 +1,6 @@
 spring:
   flyway:
     locations: classpath:db/migration,classpath:db/dev-data
+app:
+  jwt:
+    secret: "39BymGVdgfvdX7q51gLLYI3uGLmUGgdk34dMg4/k7mE="

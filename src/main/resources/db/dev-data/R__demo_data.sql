@@ -1,9 +1,9 @@
 -- Demo users (password_hash is not a real hash: nobody can log in with these accounts yet)
-INSERT INTO users (name, email, password_hash, phone_number, role) VALUES
-                                                                       ('Dr. Ahmed Ben Ali',  'ahmed@demo.tn',   'CHANGE_ME', '20000001', 'DOCTOR'),
-                                                                       ('Dr. Sarra Trabelsi', 'sarra@demo.tn',   'CHANGE_ME', '20000002', 'DOCTOR'),
-                                                                       ('Yasmine Gharbi',     'yasmine@demo.tn', 'CHANGE_ME', '20000003', 'PATIENT'),
-                                                                       ('Mehdi Jlassi',       'mehdi@demo.tn',   'CHANGE_ME', '20000004', 'PATIENT')
+INSERT INTO users (firstname, lastname, email, password_hash, phone_number, role) VALUES
+                                                                                      ('Ahmed',   'Ben Ali',   'ahmed@demo.tn',   'CHANGE_ME', '20000001', 'DOCTOR'),
+                                                                                      ('Sarra',   'Trabelsi',  'sarra@demo.tn',   'CHANGE_ME', '20000002', 'DOCTOR'),
+                                                                                      ('Yasmine', 'Gharbi',    'yasmine@demo.tn', 'CHANGE_ME', '20000003', 'PATIENT'),
+                                                                                      ('Mehdi',   'Jlassi',    'mehdi@demo.tn',   'CHANGE_ME', '20000004', 'PATIENT')
     ON CONFLICT (email) DO NOTHING;
 
 -- Doctor profiles
@@ -19,7 +19,7 @@ FROM users u, specialty s
 WHERE u.email = 'sarra@demo.tn' AND s.name = 'Dermatology'
     ON CONFLICT (license_number) DO NOTHING;
 
--- 30-minute slots from 09:00 to 11:30, for the next 3 days
+-- 30-minute slots from 09:00 to 11:30, for the next 14 days
 INSERT INTO availability_slot (doctor_id, start_at, end_at)
 SELECT d.id,
        (CURRENT_DATE + days.day_offset) + TIME '09:00' + slots.n * INTERVAL '30 minutes',
