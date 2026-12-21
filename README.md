@@ -63,67 +63,7 @@ Anyone can browse specialties, doctors, and free slots without an account. An ac
 
 A doctor is a `User` with a `DoctorProfile`. The patient of an appointment is a `User`. The doctor of an appointment is reached through its slot.
 
-```mermaid
-classDiagram
-    class User {
-        Integer id
-        String firstname
-        String lastname
-        String email
-        String passwordHash
-        String phoneNumber
-        UserRole role
-    }
-    class DoctorProfile {
-        Integer id
-        String biography
-        String licenseNumber
-        Integer yearsOfExperience
-        String clinicAddress
-    }
-    class Specialty {
-        Integer id
-        String name
-    }
-    class Slot {
-        Integer id
-        LocalDateTime startAt
-        LocalDateTime endAt
-    }
-    class Appointment {
-        Integer id
-        AppointmentStatus status
-        LocalDateTime createdAt
-        CancelledBy cancelledBy
-        String cancellationReason
-    }
-    class UserRole {
-        <<enumeration>>
-        PATIENT
-        DOCTOR
-        ADMIN
-    }
-    class AppointmentStatus {
-        <<enumeration>>
-        BOOKED
-        COMPLETED
-        CANCELLED
-    }
-    class CancelledBy {
-        <<enumeration>>
-        PATIENT
-        DOCTOR
-    }
-
-    DoctorProfile "0..1" --> "1" User : doctor details
-    DoctorProfile "*" --> "1" Specialty : has one specialty
-    Slot "*" --> "1" DoctorProfile : defined by
-    Appointment "*" --> "1" Slot : booked on
-    Appointment "*" --> "1" User : patient
-    User ..> UserRole
-    Appointment ..> AppointmentStatus
-    Appointment ..> CancelledBy
-```
+![MediBook Class Diagram](./docs/medibook-class-diagram.png)
 
 * Enums are stored as text in the database.
 * A slot has **no "available" field**. It is free when it has no appointment whose status is not `CANCELLED`.
