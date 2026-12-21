@@ -1,7 +1,10 @@
 package com.nouha.medibook.appointment;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 
 public record BookRequest(
-        @NotNull Integer slotId
+        @NotNull
+        @Schema(example = "1")
+        Integer slotId
 ) {}

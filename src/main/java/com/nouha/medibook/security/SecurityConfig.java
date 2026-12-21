@@ -38,6 +38,15 @@ public class SecurityConfig {
                         req -> req
                                 .requestMatchers("/api/v1/auth/**").permitAll()
                                 .requestMatchers(HttpMethod.GET, "/api/v1/specialties").permitAll()
+                                .requestMatchers(
+                                        "/v3/api-docs/**",
+                                        "/v3/api-docs.yaml",
+                                        "/swagger-ui/**",
+                                        "/swagger-ui.html"
+                                ).permitAll()
+                                .requestMatchers(HttpMethod.GET, "/api/v1/doctors/me").authenticated()
+                                .requestMatchers(HttpMethod.GET, "/api/v1/doctors/**").permitAll()
+                                .requestMatchers("/error").permitAll()
                                 .anyRequest().authenticated()
                 )
                 .sessionManagement(session ->

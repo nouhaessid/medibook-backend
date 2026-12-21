@@ -29,6 +29,8 @@ public class AppointmentService {
     private final SlotRepository slotRepository;
     private final AppointmentRepository appointmentRepository;
     private final AppointmentMapper appointmentMapper;
+    private static final LocalDateTime MIN_DATE = LocalDateTime.of(2000, 1, 1, 0, 0);
+    private static final LocalDateTime MAX_DATE = LocalDateTime.of(2100, 1, 1, 0, 0);
 
 
     @Transactional
@@ -123,8 +125,7 @@ public class AppointmentService {
         return appointmentMapper.toAppointmentResponse(appointment);
     }
 
-
-    @Transactional
+    @Transactional(readOnly = true)
     public Page<AppointmentResponse> getAllAppointments(
             AppointmentStatus status, Integer specialtyId,
             String doctorName, String patientName,
@@ -133,8 +134,8 @@ public class AppointmentService {
         if (from != null && to != null && to.isBefore(from)) {
             throw new BadRequestException("'to' must not be before 'from'.");
         }
-        LocalDateTime start = from == null ? null : from.atStartOfDay();
-        LocalDateTime end = to == null ? null : to.plusDays(1).atStartOfDay();
+        LocalDateTime start = from == null ? MIN_DATE : from.atStartOfDay();
+        LocalDateTime end = to == null ? MAX_DATE : to.plusDays(1).atStartOfDay();
 
         Pageable pageable = PageRequest.of(page, size,
                 Sort.by(Sort.Direction.DESC, "slot.startAt"));
@@ -143,6 +144,7 @@ public class AppointmentService {
                 .search(status, specialtyId, doctorName, patientName, start, end, pageable)
                 .map(appointmentMapper::toAppointmentResponse);
     }
+
 
     private Appointment getAppointmentOrThrow(Integer id) {
         return appointmentRepository.findById(id)

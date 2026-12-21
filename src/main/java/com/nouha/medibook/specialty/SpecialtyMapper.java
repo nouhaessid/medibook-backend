@@ -11,7 +11,7 @@ public class SpecialtyMapper {
 
     public Specialty toSpecialty(String specialtyName) {
         return Specialty.builder()
-                .name(specialtyName)
+                .name(specialtyName.trim().substring(0, 1).toUpperCase() + specialtyName.trim().substring(1).toLowerCase())
                 .build();
     }
 }

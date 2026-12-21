@@ -9,7 +9,9 @@ import com.nouha.medibook.user.UserRepository;
 import com.nouha.medibook.user.UserRole;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,7 +28,8 @@ public class DoctorService {
     private final PasswordEncoder passwordEncoder;
 
     public Page<DoctorResponse> getDoctors(Integer specialtyId, String name,
-                                           String address, Pageable pageable) {
+                                           String address, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by("id"));
         String safeName = (name == null) ? "" : name;
         String safeAddress = (address == null) ? "" : address;
         return doctorProfileRepository
